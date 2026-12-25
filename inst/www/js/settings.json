@@ -40,7 +40,7 @@
     },
     "Pb-Pb": {
 	"format": 3,
-	"commonPb": 2,
+	"commonPb": 1,
 	"projerr": false,
 	"inverse": true
     },
@@ -52,26 +52,26 @@
     },
     "Th-Pb": {
 	"format": 2,
-	"i2i": true,
+	"i2i": false,
 	"projerr": false,
 	"inverse": true
     },
     "K-Ca": {
 	"format": 1,
 	"sister": 44,
-	"i2i": true,
+	"i2i": false,
 	"projerr": false,
 	"inverse": false
     },
     "Rb-Sr": {
 	"format": 1,
-	"i2i": true,
+	"i2i": false,
 	"projerr": false,
 	"inverse": false
     },
     "Sm-Nd": {
 	"format": 1,
-	"i2i": true,
+	"i2i": false,
 	"projerr": false,
 	"inverse": false
     },
@@ -83,7 +83,7 @@
     },
     "Lu-Hf": {
 	"format": 1,
-	"i2i": true,
+	"i2i": false,
 	"projerr": false,
 	"inverse": false
     },

@@ -1,3 +1,13 @@
+// replacements for $.isNumeric and $.type, which were removed in jQuery 4
+function isNumeric(x){
+    return (typeof x === 'number' || typeof x === 'string') &&
+        !isNaN(x - parseFloat(x));
+}
+
+function isObject(x){
+    return Object.prototype.toString.call(x) === '[object Object]';
+}
+
 function check(x,val){
     if (x === undefined || x === null || String(x).trim() === '') return(val);
     var num = Number(x);
@@ -48,7 +58,7 @@ function setSignificantDigits(x,n){
 
 // temporary fix for migration from 4.4 to 5.0
 function cleanbool(n){
-    if ($.type(n) !== 'object'){
+    if (!isObject(n)){
 	if (n==='TRUE'){
 	    return(true);
 	} else if (n==='FALSE'){
@@ -69,12 +79,12 @@ function cleanbool(n){
 }
 
 function patchJSON(n,o){
-    if ($.type(o) !== 'object'){
+    if (!isObject(o)){
         return cleanbool(n);
     }
     for (var k in o){
 	if (k in n){
-	    o[k] = (k==='data' | $.type(n[k])!== 'object') ?
+	    o[k] = (k==='data' | !isObject(n[k])) ?
 		cleanbool(n[k]) :  patchJSON(n[k],o[k]);
 	}
     }
