@@ -404,7 +404,7 @@ $(function(){
 	    good = false;
 	    for (var j=0; j<nc; j++){
 		val = dat[i][j];
-		if ($.isNumeric(val)){
+		if (isNumeric(val)){
 		    row.push(Number(val));
 		    good = true;
 		} else {
